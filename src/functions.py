@@ -6,31 +6,9 @@ MODELS = ROOT / "models"
 
 RANDOM_STATE = 42
 
-
-def load_data():
-    """Read your raw file and apply the fixes that do not learn from the data."""
-    pass
-
-
-def build_preprocessor(numeric, categorical):
-    """Return a ColumnTransformer that prepares each type of column."""
-    pass
-
-
 def create_pipeline(preprocessor, model):
     from sklearn.pipeline import make_pipeline
     return make_pipeline(preprocessor, model)
-
-
-def compare_models(models, X, y, cv, scoring):
-    """Cross-validate each model on the same folds and return a tidy table."""
-    pass
-
-
-def plot_errors(y_true, y_pred):
-    """Show where the model goes wrong: a confusion matrix or the residuals."""
-    pass
-
 
 def convert_binary_columns(df, column_groups):
     """Converts a group a binary columns in one categorical column
