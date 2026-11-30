@@ -39,10 +39,11 @@ def convert_binary_columns(df, column_groups):
     return df
 
 
-def prepare_covertype_data(output_path="../data/covertype_clean.csv"):
+def prepare_covertype_data(output_path=ROOT / "data" / "covertype_clean.csv"):
     """Fetch, preprocess, clean and save the Covertype dataset created by Jock Blackard.
         Output:
-        - cover_type_clean: cleaned datset as csv file"""
+        - returns the cleaned dataset as a pandas DataFrame
+        - saves the cleaned dataset as a CSV file if it does not already exist"""
    
     from ucimlrepo import fetch_ucirepo
     import pandas as pd
@@ -105,7 +106,7 @@ def split (features, target, size, random_state,n_splits ):
       - target: the target variable (y)
       - size: the proportion of data reserved for the test set
       - random_state: the random seed chosen to ensure reproducibility
-      - n_spits: the number of folds used for cross validation
+      - n_splits: the number of folds used for cross-validation
      Output:
       - prints the number of rows in the training and testing data
       - returns X, y, X_train, X_test, y_train, y_test, cv, folds """
@@ -144,7 +145,7 @@ def cross_validation (model, X_train, y_train, folds):
 def compare_models(models):
     """Create a comparison table of model scores and fold spreads.
     Input:
-    - models: models as dictionnary with score and spread as input
+    - models: models as dictionary with score and spread as input
     Output:
     - comparison DataFrame """
     import pandas as pd
