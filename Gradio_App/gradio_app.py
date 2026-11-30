@@ -6,20 +6,20 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import html
 
-# Get the directory containing app.py
+# get the directory containing app.py
 BASE_DIR = Path(__file__).resolve().parent
 
-# Load the saved model
-BASE_DIR = Path(__file__).resolve().parent
+# load the saved model
 MODEL_PATH = BASE_DIR.parent / "models" / "covertype_model.joblib"
+saved = joblib.load(MODEL_PATH)
+pipeline = saved["pipeline"]
 
-saved = joblib.load("../models/covertype_model.joblib")
-
-# Load the input samples
-BASE_DIR = Path(__file__).resolve().parent
+# load the input samples
 DATA_PATH = BASE_DIR / "data" / "demo_samples.csv"
+demo_data = pd.read_csv(DATA_PATH, index_col=0)
 
-X_demo = pd.read_csv(DATA_PATH, index_col=0)
+X_demo = demo_data.drop(columns=["cover_type"])
+y_demo = demo_data["cover_type"]
 
 print("Model loaded successfully!")
 print("Demo data loaded successfully!")
@@ -91,7 +91,7 @@ soil_type_names = {
 
 def predict_samples(sample_id):
     if not sample_id:
-        return None
+     return None, "", ""
 
     # Convert the user-facing sample number (starting at 1)
     # to the DataFrame position (starting at 0).
@@ -124,6 +124,10 @@ def predict_samples(sample_id):
     predicted_class = int(classes[highest_index])
     predicted_forest = cover_type_names[predicted_class]
     highest_probability = probabilities[highest_index]
+
+    # get the actual forest cover type
+    actual_class = int(y_demo.iloc[position])
+    actual_forest = cover_type_names[actual_class]
 
     # Prepare chart labels and bar colors
     forest_names = [
@@ -163,7 +167,12 @@ def predict_samples(sample_id):
     plt.setp(ax.get_xticklabels(), ha="right")
 
     fig.tight_layout()
-
+    # display the predicted and actual cover types
+    prediction_summary = (
+        f"**Predicted cover type:** "
+        f"{predicted_forest} ({highest_probability:.1%})\n\n"
+        f"**Actual cover type:** {actual_forest}")
+    
     # Create a separate card with the sample characteristics
     details_html = f"""
     <div style="
@@ -265,7 +274,7 @@ def predict_samples(sample_id):
             </div>
     """
 
-    return fig, details_html
+    return fig, prediction_summary, details_html
 
 with gr.Blocks(title="Forest Cover Type Predictor") as demo:
     gr.Markdown("# Forest Cover Type Predictor")
@@ -283,12 +292,12 @@ with gr.Blocks(title="Forest Cover Type Predictor") as demo:
 
     predict_button = gr.Button("Predict forest cover type")
     output = gr.Plot(label="Prediction probabilities")
+    prediction_output = gr.Markdown()
     details_output = gr.HTML(label="Sample characteristics")
 
     predict_button.click(
         fn=predict_samples,
         inputs=sample_selector,
-        outputs=[output, details_output]
-    )
+        outputs=[output, prediction_output, details_output])
 
 demo.launch()
