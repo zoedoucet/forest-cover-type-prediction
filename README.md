@@ -10,7 +10,7 @@ I independently selected the research topic, dataset, and research questions. Th
 
 This project was developed as part of the Data Science and Machine Learning bootcamp at Ironhack.
 
-This project explores the Covertype dataset, in which forest cover types are classified based on attributes such as elevation, aspect, slope, hillshade, soil type and more. The goal of the project is to understand the dataset, develop and tune a model, and evaluate and interpret its performance on a test set.
+This project explores the Covertype dataset, which contains information about forest cover types and cartographic attributes such as elevation, aspect, slope, hillshade and soil type. The goal of the project is to understand the dataset, develop and tune a model capable of predicting the forest cover type from given cartographical data, and evaluate and interpret its performance on a test set.
 
 ---
 
@@ -24,7 +24,7 @@ Each row represents one 30 × 30 metre cell.
 
 The raw dataset contains:
 
-- **581,012 observations**
+- **581 012 observations**
 - **54 input features:** 10 quantitative features, 4 binary wilderness area features and 40 binary soil type features
 - **1 target variable:** forest cover type
 
